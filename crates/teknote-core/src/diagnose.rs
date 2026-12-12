@@ -8,7 +8,7 @@ use serde::Serialize;
 use std::fs;
 use std::path::Path;
 
-/// Crates that would let the app talk to the network. None may appear in Cargo.lock.
+/// Crates that would let the app talk to the network. None may be linked into the app.
 pub const NETWORK_CRATES: [&str; 14] = [
     "reqwest", "ureq", "hyper", "isahc", "curl", "surf", "attohttpc", "minreq", "tauri-plugin-http",
     "tauri-plugin-updater", "sentry", "tauri-plugin-aptabase", "posthog-rs", "opentelemetry",
@@ -39,16 +39,18 @@ impl Report {
     }
 }
 
-/// Lock-file names of every package that matches a network crate.
-pub fn network_crates_in_lock(lock: &str) -> Vec<String> {
-    let mut hits = Vec::new();
-    for line in lock.lines() {
-        if let Some(name) = line.strip_prefix("name = \"").and_then(|r| r.strip_suffix('"')) {
-            if NETWORK_CRATES.contains(&name) {
-                hits.push(name.to_string());
-            }
-        }
-    }
+/// Network crates among the crates actually linked into this build (one crate name per line).
+/// The list comes from the resolved dependency graph for the build target, not the whole
+/// Cargo.lock, which also lists crates Tauri only uses on Android/iOS.
+pub fn network_crates_in(linked: &str) -> Vec<String> {
+    let mut hits: Vec<String> = linked
+        .lines()
+        .map(str::trim)
+        .filter(|n| NETWORK_CRATES.contains(n))
+        .map(String::from)
+        .collect();
+    hits.sort();
+    hits.dedup();
     hits
 }
 
@@ -82,7 +84,7 @@ fn e2s<E: std::fmt::Display>(e: E) -> String {
     e.to_string()
 }
 
-pub fn run(lockfile: &str, tauri_conf: &str) -> Report {
+pub fn run(linked_crates: &str, tauri_conf: &str) -> Report {
     let mut checks = Vec::new();
     let tmp = match tempfile::Builder::new().prefix("teknote-diagnose-").tempdir() {
         Ok(t) => t,
@@ -204,7 +206,10 @@ pub fn run(lockfile: &str, tauri_conf: &str) -> Report {
     });
 
     check(&mut checks, "no network or telemetry", || {
-        let hits = network_crates_in_lock(lockfile);
+        if linked_crates.lines().count() < 10 {
+            return Err("linked-crate list missing from this build".into());
+        }
+        let hits = network_crates_in(linked_crates);
         if !hits.is_empty() {
             return Err(format!("network crates linked: {}", hits.join(", ")));
         }
@@ -212,7 +217,10 @@ pub fn run(lockfile: &str, tauri_conf: &str) -> Report {
         if Settings::default().update_check {
             return Err("update check is on by default".into());
         }
-        Ok(format!("no HTTP/telemetry crates; {connect}; update check off by default"))
+        Ok(format!(
+            "no HTTP/telemetry crates among {} linked; {connect}; update check off by default",
+            linked_crates.lines().count()
+        ))
     });
 
     let ok = checks.iter().all(|c| c.ok);

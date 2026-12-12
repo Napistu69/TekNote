@@ -9,7 +9,10 @@ fn main() {
             println!("TekNote {}", teknote_core::VERSION);
             return;
         }
-        let report = teknote_core::diagnose::run(include_str!("../../Cargo.lock"), include_str!("../tauri.conf.json"));
+        let report = teknote_core::diagnose::run(
+            include_str!(concat!(env!("OUT_DIR"), "/linked-crates.txt")),
+            include_str!("../tauri.conf.json"),
+        );
         let text = report.to_text();
         println!("{text}");
         let out = std::env::temp_dir().join("teknote-diagnose.txt");
