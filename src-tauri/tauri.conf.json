@@ -23,7 +23,7 @@
         "center": true,
         "visible": true,
         "decorations": false,
-        "shadow": true
+        "shadow": false
       }
     ],
     "security": {

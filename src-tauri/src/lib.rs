@@ -335,9 +335,27 @@ fn open_sticky_window(app: &AppHandle, w: &StickyWindow) -> tauri::Result<()> {
         }
     }
     let win = b.build()?;
+    ember_border(&win);
     let _ = win.set_focus();
     Ok(())
 }
+
+/// Windows 11 paints a 1px border around our frameless windows in the system accent colour
+/// (green on some PCs). Paint it a warm Ember brown instead. Older Windows ignores this.
+#[cfg(target_os = "windows")]
+fn ember_border(win: &tauri::WebviewWindow) {
+    use windows_sys::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_BORDER_COLOR};
+    // COLORREF is 0x00BBGGRR: this is #3D2418, a dark Ember brown.
+    const EMBER_BORDER: u32 = 0x0018_243D;
+    if let Ok(h) = win.hwnd() {
+        unsafe {
+            DwmSetWindowAttribute(h.0 as _, DWMWA_BORDER_COLOR as _, &EMBER_BORDER as *const u32 as _, 4);
+        }
+    }
+}
+
+#[cfg(not(target_os = "windows"))]
+fn ember_border(_win: &tauri::WebviewWindow) {}
 
 fn reopen_stickies(app: &AppHandle) {
     let st = app.state::<AppState>();
@@ -507,6 +525,9 @@ pub fn run() {
                     let _ = do_open_vault(&handle, &st, Path::new(p), false);
                     reopen_stickies(&handle);
                 }
+            }
+            if let Some(main) = handle.get_webview_window("main") {
+                ember_border(&main);
             }
             register_hotkey(&handle, &settings.hotkey);
             build_tray(&handle)?;

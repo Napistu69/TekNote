@@ -225,7 +225,9 @@ input[type="color"] { width: 2.2rem; height: 1.8rem; border: 1px solid var(--bor
 
 /* Ember glass title bar (replaces the Windows one). Fixed pixel sizes on purpose: it is window
    chrome, so it stays 34px tall and crisp whatever the text-size setting is. */
-.window { height: 100%; display: flex; flex-direction: column; }
+/* The window has no system frame or shadow (that frame showed the Windows accent colour on
+   Windows 10), so draw our own thin warm edge. */
+.window { height: 100%; display: flex; flex-direction: column; box-shadow: inset 0 0 0 1px #3d2418; }
 .window-body { flex: 1; min-height: 0; }
 .titlebar { flex: none; height: 34px; display: flex; align-items: center; user-select: none; -webkit-user-select: none;
   background: linear-gradient(180deg, rgba(255, 236, 214, 0.10), rgba(255, 236, 214, 0.04));
