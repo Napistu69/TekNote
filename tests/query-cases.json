@@ -1,0 +1,204 @@
+[
+  {
+    "input": "zebra",
+    "expect": {
+      "terms": [
+        "zebra"
+      ],
+      "phrases": [],
+      "exclude": [],
+      "filters": []
+    }
+  },
+  {
+    "input": "\"quick idea\" ark",
+    "expect": {
+      "terms": [
+        "ark"
+      ],
+      "phrases": [
+        "quick idea"
+      ],
+      "exclude": [],
+      "filters": []
+    }
+  },
+  {
+    "input": "tag:ark -draft",
+    "expect": {
+      "terms": [],
+      "phrases": [],
+      "exclude": [
+        "draft"
+      ],
+      "filters": [
+        {
+          "key": "tag",
+          "op": "=",
+          "value": "ark",
+          "negate": false
+        }
+      ]
+    }
+  },
+  {
+    "input": "notebook:\"My Book\" section:Breeding",
+    "expect": {
+      "terms": [],
+      "phrases": [],
+      "exclude": [],
+      "filters": [
+        {
+          "key": "notebook",
+          "op": "=",
+          "value": "My Book",
+          "negate": false
+        },
+        {
+          "key": "section",
+          "op": "=",
+          "value": "Breeding",
+          "negate": false
+        }
+      ]
+    }
+  },
+  {
+    "input": "is:sticky",
+    "expect": {
+      "terms": [],
+      "phrases": [],
+      "exclude": [],
+      "filters": [
+        {
+          "key": "kind",
+          "op": "=",
+          "value": "sticky",
+          "negate": false
+        }
+      ]
+    }
+  },
+  {
+    "input": "IS:Pinned kind:PAGE",
+    "expect": {
+      "terms": [],
+      "phrases": [],
+      "exclude": [],
+      "filters": [
+        {
+          "key": "pinned",
+          "op": "=",
+          "value": "true",
+          "negate": false
+        },
+        {
+          "key": "kind",
+          "op": "=",
+          "value": "page",
+          "negate": false
+        }
+      ]
+    }
+  },
+  {
+    "input": "created:>2026-01-01 updated:<=2026-12-31",
+    "expect": {
+      "terms": [],
+      "phrases": [],
+      "exclude": [],
+      "filters": [
+        {
+          "key": "created",
+          "op": ">",
+          "value": "2026-01-01",
+          "negate": false
+        },
+        {
+          "key": "updated",
+          "op": "<=",
+          "value": "2026-12-31",
+          "negate": false
+        }
+      ]
+    }
+  },
+  {
+    "input": "-tag:archive has:attachment",
+    "expect": {
+      "terms": [],
+      "phrases": [],
+      "exclude": [],
+      "filters": [
+        {
+          "key": "tag",
+          "op": "=",
+          "value": "archive",
+          "negate": true
+        },
+        {
+          "key": "has",
+          "op": "=",
+          "value": "attachment",
+          "negate": false
+        }
+      ]
+    }
+  },
+  {
+    "input": "-\"old plan\" source:example.com",
+    "expect": {
+      "terms": [],
+      "phrases": [],
+      "exclude": [
+        "old plan"
+      ],
+      "filters": [
+        {
+          "key": "source",
+          "op": "=",
+          "value": "example.com",
+          "negate": false
+        }
+      ]
+    }
+  },
+  {
+    "input": "http://x.y foo:bar",
+    "expect": {
+      "terms": [
+        "http://x.y",
+        "foo:bar"
+      ],
+      "phrases": [],
+      "exclude": [],
+      "filters": []
+    }
+  },
+  {
+    "input": "  - lonely  tag:  ",
+    "expect": {
+      "terms": [
+        "-",
+        "lonely",
+        "tag:"
+      ],
+      "phrases": [],
+      "exclude": [],
+      "filters": []
+    }
+  },
+  {
+    "input": "Ākāśa \"stat calc\"",
+    "expect": {
+      "terms": [
+        "Ākāśa"
+      ],
+      "phrases": [
+        "stat calc"
+      ],
+      "exclude": [],
+      "filters": []
+    }
+  }
+]
