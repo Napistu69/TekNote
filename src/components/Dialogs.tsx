@@ -84,7 +84,7 @@ export function SettingsDialog({ api, info, settings, onChange, onClose, onSwitc
             {colour("background", "Background")}
             {colour("button", "Buttons")}
           </div>
-          <button className="btn ghost small" onClick={() => void set({ theme: DEFAULT_SETTINGS.theme, custom: DEFAULT_SETTINGS.custom, fontFamily: DEFAULT_SETTINGS.fontFamily, fontSize: DEFAULT_SETTINGS.fontSize })}>Reset look to TekTribe Ember</button>
+          <button className="btn ghost small" onClick={() => void set({ theme: DEFAULT_SETTINGS.theme, custom: DEFAULT_SETTINGS.custom, fontFamily: DEFAULT_SETTINGS.fontFamily, fontSize: DEFAULT_SETTINGS.fontSize })}>Reset look to Ember</button>
         </section>
         <section>
           <h3>Quick sticky hotkey</h3>

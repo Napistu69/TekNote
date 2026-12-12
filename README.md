@@ -57,7 +57,7 @@ TekNote doesn't sync by itself, on purpose. Put the vault folder in any sync too
 
 ## Settings
 
-Themes (TekTribe Ember, Obsidian, Forest, Dawn), your own text/accent/background/button colours, font, text size (up to 200%), the sticky hotkey, and whether stickies reopen at start. The update check is **off** by default. When you turn it on, it only asks GitHub for the latest version number when you press **Check now**.
+Five themes (Ember, Jungle, Obsidian Night, Sacred Grove, Golden Dawn), your own text/accent/background/button colours, font, text size (up to 200%), the sticky hotkey, and whether stickies reopen at start. The update check is **off** by default. When you turn it on, it only asks GitHub for the latest version number when you press **Check now**.
 
 ## Check that everything works
 

@@ -7,12 +7,20 @@ export interface ThemeVars {
   panel: string; panelStrong: string; border: string;
   text: string; muted: string; accent: string; accent2: string;
   button: string; buttonText: string; field: string; light: boolean;
+  /** Accent used as a text colour: the accent itself when readable, else a lightened/darkened version. */
+  accentText?: string;
 }
 
 export const THEMES: Record<string, { label: string; vars: ThemeVars }> = {
   ember: {
-    label: "TekTribe Ember",
+    label: "Ember",
     vars: { bg1: "#140b09", bg2: "#2c140e", bg3: "#5c2615", panel: "rgba(255, 236, 214, 0.07)", panelStrong: "rgba(255, 236, 214, 0.12)", border: "rgba(217, 164, 65, 0.30)", text: "#f7ebdf", muted: "#cdb9a8", accent: BRAND.gold, accent2: BRAND.ember, button: BRAND.ember, buttonText: "#1b0d08", field: "rgba(12, 6, 4, 0.45)", light: false },
+  },
+  jungle: {
+    // Text #FFFFFF, Accent #005500, Background #00AA00, Buttons #00FF7F, as deep forest-green glass:
+    // the backdrop runs from deep forest into #00AA00 so white text stays easy to read.
+    label: "Jungle",
+    vars: { bg1: "#002a00", bg2: "#005e00", bg3: "#00aa00", panel: "rgba(0, 24, 0, 0.30)", panelStrong: "rgba(0, 24, 0, 0.42)", border: "rgba(0, 255, 127, 0.30)", text: "#ffffff", muted: "#d2f2d2", accent: "#005500", accent2: "#00ff7f", button: "#00ff7f", buttonText: "#062b12", field: "rgba(0, 20, 0, 0.5)", light: false },
   },
   obsidian: {
     label: "Obsidian Night",
@@ -44,9 +52,20 @@ export const DEFAULT_SETTINGS: Settings = {
 export const MIN_FONT = 11;
 export const MAX_FONT = 30;
 
+/** Theme key for a saved value. Accepts keys and labels, old or new ("TekTribe Ember" -> "ember"). */
+export function themeKey(saved: unknown): string {
+  if (typeof saved !== "string") return "ember";
+  const v = saved.trim().toLowerCase();
+  if (v === "custom") return "custom";
+  if (THEMES[v]) return v;
+  if (v === "tektribe ember") return "ember";
+  const byLabel = Object.entries(THEMES).find(([, t]) => t.label.toLowerCase() === v);
+  return byLabel ? byLabel[0] : "ember";
+}
+
 export function normalizeSettings(s: Partial<Settings> | null | undefined): Settings {
   const merged: Settings = { ...DEFAULT_SETTINGS, ...(s ?? {}), custom: { ...DEFAULT_SETTINGS.custom, ...(s?.custom ?? {}) } };
-  if (!THEMES[merged.theme] && merged.theme !== "custom") merged.theme = "ember";
+  merged.theme = themeKey(merged.theme);
   const n = Number(merged.fontSize);
   merged.fontSize = Number.isFinite(n) ? Math.min(MAX_FONT, Math.max(MIN_FONT, Math.round(n))) : DEFAULT_SETTINGS.fontSize;
   merged.updateCheck = merged.updateCheck === true;
@@ -102,7 +121,17 @@ export function resolveTheme(s: Settings): ThemeVars {
   if (c.text) { base.text = c.text; base.muted = mix(c.text, base.bg2, 0.3); }
   if (c.accent) base.accent = c.accent;
   if (c.button) { base.button = c.button; base.buttonText = readableOn(c.button); }
+  base.accentText = readableAccent(base.accent, base.bg2, base.text);
   return base;
+}
+
+/** The accent, nudged toward the text colour until it reads clearly (4.5:1) on the background. */
+export function readableAccent(accent: string, bg: string, text: string): string {
+  for (let t = 0; t <= 1.0001; t += 0.1) {
+    const c = t === 0 ? accent : mix(accent, text, t);
+    if (contrastRatio(c, bg) >= 4.5) return c;
+  }
+  return text;
 }
 
 export function fontStack(family: string): string {
@@ -117,7 +146,7 @@ export function applyTheme(s: Settings, el: HTMLElement = document.documentEleme
   const set = (k: string, val: string) => el.style.setProperty(k, val);
   set("--bg1", v.bg1); set("--bg2", v.bg2); set("--bg3", v.bg3);
   set("--panel", v.panel); set("--panel-strong", v.panelStrong); set("--border", v.border);
-  set("--text", v.text); set("--muted", v.muted); set("--accent", v.accent); set("--accent2", v.accent2);
+  set("--text", v.text); set("--muted", v.muted); set("--accent", v.accent); set("--accent-text", v.accentText ?? v.accent); set("--accent2", v.accent2);
   set("--button", v.button); set("--button-text", v.buttonText); set("--field", v.field);
   set("--font", fontStack(s.fontFamily));
   el.style.fontSize = `${s.fontSize}px`;

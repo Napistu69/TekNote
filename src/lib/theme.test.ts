@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contrastRatio, DEFAULT_SETTINGS, formatHotkey, normalizeSettings, resolveTheme, THEMES, applyTheme, BRAND } from "./theme";
+import { contrastRatio, DEFAULT_SETTINGS, formatHotkey, normalizeSettings, resolveTheme, THEMES, applyTheme, BRAND, themeKey } from "./theme";
 
 describe("settings defaults", () => {
   it("are safe and match the brief", () => {
@@ -47,6 +47,35 @@ describe("themes", () => {
     applyTheme(normalizeSettings({ fontSize: 22 }), el);
     expect(el.style.fontSize).toBe("22px");
     expect(el.style.getPropertyValue("--accent").toUpperCase()).toBe(BRAND.gold);
+  });
+});
+
+describe("Ember and Jungle presets", () => {
+  it("the default is labelled plain Ember, and old saved names still load", () => {
+    expect(THEMES.ember.label).toBe("Ember");
+    expect(themeKey("TekTribe Ember")).toBe("ember");
+    expect(themeKey("ember")).toBe("ember");
+    expect(themeKey("Ember")).toBe("ember");
+    expect(themeKey("Jungle")).toBe("jungle");
+    expect(themeKey(42)).toBe("ember");
+    expect(normalizeSettings({ theme: "TekTribe Ember" }).theme).toBe("ember");
+  });
+  it("Jungle uses the requested colours", () => {
+    const v = THEMES.jungle.vars;
+    expect(THEMES.jungle.label).toBe("Jungle");
+    expect(v.text).toBe("#ffffff");
+    expect(v.accent).toBe("#005500");
+    expect(v.bg3).toBe("#00aa00");
+    expect(v.button).toBe("#00ff7f");
+    expect(contrastRatio(v.buttonText, v.button)).toBeGreaterThanOrEqual(7);
+  });
+  it("accent text is readable in every preset, even Jungle's dark #005500 accent", () => {
+    for (const [name, t] of Object.entries(THEMES)) {
+      const v = resolveTheme(normalizeSettings({ theme: name }));
+      expect(v.accent, name).toBe(t.vars.accent);
+      expect(contrastRatio(v.accentText!, v.bg2), name).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(resolveTheme(normalizeSettings({ theme: "ember" })).accentText).toBe(BRAND.gold);
   });
 });
 

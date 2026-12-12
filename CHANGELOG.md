@@ -16,7 +16,7 @@ First version.
 - **Safe with sync tools.** If two devices change the same note, TekNote keeps both copies and shows you the conflict instead of overwriting.
 - **Trash** keeps deleted notes for 30 days.
 - **Importers** for Markdown/Obsidian folders and the classic Windows Sticky Notes database (plum.sqlite). Your original files are only read, never changed.
-- **Settings:** four themes (TekTribe Ember, Obsidian, Forest, Dawn), your own text/accent/background/button colours, font, text size up to 200%, hotkey.
+- **Settings:** five themes (Ember, Jungle, Obsidian Night, Sacred Grove, Golden Dawn), your own text/accent/background/button colours, font, text size up to 200%, hotkey.
 - **About** screen with GitHub and overseer.ae links.
 - **Self-check:** `TekNote.exe --diagnose` tests the vault, search, importers and stickies in a temp folder and proves no network code is built in.
 - **Ember glass title bar** with minimize, maximize/restore and close (close keeps TekNote in the tray). It replaces the Windows title bar, which took the system accent colour.

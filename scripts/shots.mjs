@@ -29,6 +29,7 @@ const SCREENS = [
   { name: "about", url: "?dialog=about", ready: ".modal .about" },
   { name: "import", url: "?dialog=import", ready: ".modal .tabs" },
   { name: "sticky", url: "#/sticky/" + STICKY, ready: ".sticky .s-text" },
+  { name: "jungle", url: "?page=" + STAT, ready: ".prose h1, .prose p", theme: "jungle" },
 ];
 const LAYOUTS = [
   { name: "desktop", viewport: { width: 1440, height: 900 }, scale: 1.5, fontSize: 15, shots: true },
@@ -118,11 +119,12 @@ try {
   for (const layout of LAYOUTS) {
     for (const screen of SCREENS) {
       const ctx = await browser.newContext({ viewport: layout.viewport, deviceScaleFactor: layout.scale });
-      await ctx.addInitScript((size) => {
+      await ctx.addInitScript(([size, theme]) => {
         const s = JSON.parse(localStorage.getItem("teknote-demo-settings") || "null") || { vaultPath: "C:\\Users\\Weaver\\Documents\\TekNote Vault" };
         s.fontSize = size;
+        s.theme = theme;
         localStorage.setItem("teknote-demo-settings", JSON.stringify(s));
-      }, layout.fontSize);
+      }, [layout.fontSize, screen.theme || "ember"]);
       const page = await ctx.newPage();
       const errors = [];
       page.on("console", (m) => { if (m.type() === "error") errors.push("console: " + m.text()); });
@@ -147,7 +149,7 @@ try {
         const m = 56;
         const clip = { x: Math.max(0, b.x - m), y: Math.max(0, b.y - m), width: b.width + 2 * m, height: b.height + 2 * m };
         await page.screenshot({ path: join(OUT, file), clip });
-      } else if (layout.shots || screen.name === "main" || screen.name === "settings") await page.screenshot({ path: join(OUT, file) });
+      } else if (layout.shots || screen.name === "main" || screen.name === "settings" || screen.name === "jungle") await page.screenshot({ path: join(OUT, file) });
       await ctx.close();
     }
   }
