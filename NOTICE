@@ -25,9 +25,9 @@ Main components
 - tiptap-markdown: MIT. prosemirror-markdown and markdown-it: MIT.
 - rusqlite / libsqlite3-sys: MIT. SQLite itself is public domain.
   https://sqlite.org/copyright.html
-- notify (folder watcher): CC0-1.0 OR Artistic-2.0 OR MIT; used under MIT/CC0.
-- serde, serde_json, serde_yaml, ulid, walkdir, chrono: MIT OR Apache-2.0
-  (or MIT).
+- notify (folder watcher): CC0-1.0.
+- serde, serde_json, serde_yaml, chrono, blake3, regex: MIT OR Apache-2.0 (or
+  similar permissive choices). ulid: MIT. walkdir: Unlicense OR MIT.
 
 Mozilla Public License 2.0 parts (shipped, unmodified)
 -------------------------------------------------------
