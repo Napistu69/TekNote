@@ -1,0 +1,84 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows (installer + portable zip)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+      - name: Frontend tests
+        run: npm test
+      - name: License audit
+        run: npm run license-audit
+      - name: Core tests
+        run: cargo test -p teknote-core --locked
+      - name: Build installer
+        run: npx tauri build --bundles nsis
+      - name: Self-check (--diagnose)
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem target/release -Filter *.exe | Where-Object { $_.BaseName -ieq 'teknote' } | Select-Object -First 1
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList '--diagnose' -Wait -PassThru -NoNewWindow
+          Get-Content "$env:TEMP/teknote-diagnose.txt"
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Portable zip
+        shell: pwsh
+        run: |
+          $v = (Get-Content package.json | ConvertFrom-Json).version
+          $dir = "TekNote-$v-windows-portable"
+          New-Item -ItemType Directory $dir | Out-Null
+          $exe = Get-ChildItem target/release -Filter *.exe | Where-Object { $_.BaseName -ieq 'teknote' } | Select-Object -First 1
+          Copy-Item $exe.FullName "$dir/TekNote.exe"
+          Copy-Item README.md, LICENSE, NOTICE, CHANGELOG.md $dir
+          Compress-Archive -Path $dir -DestinationPath "$dir.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teknote-windows
+          path: |
+            target/release/bundle/nsis/*.exe
+            TekNote-*-windows-portable.zip
+
+  check:
+    name: Build check (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: cargo test -p teknote-core --locked
+      - run: cargo build -p teknote --locked
+      - name: Self-check (--diagnose)
+        run: ./target/debug/teknote --diagnose
