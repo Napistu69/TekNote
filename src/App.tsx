@@ -86,7 +86,12 @@ export default function App() {
       // Demo/screenshot helpers (browser mode only): ?page=<id>&dialog=settings
       if (!api.isDesktop) {
         const q = new URLSearchParams(location.search);
-        if (q.get("page")) setSelected(q.get("page"));
+        const id = q.get("page");
+        if (id) {
+          setSelected(id);
+          const pg = await api.readPage(id).catch(() => null);
+          if (pg?.notebook && pg.section) setView({ type: "section", notebook: pg.notebook, section: pg.section });
+        }
         const d = q.get("dialog");
         if (d === "settings" || d === "about" || d === "import") setDialog(d);
       }

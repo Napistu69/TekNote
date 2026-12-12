@@ -18,6 +18,9 @@ export default function StickyApp({ id }: { id: string }) {
   const hash = useRef<string | null>(null);
   const timer = useRef<number | null>(null);
   const textRef = useRef("");
+  const barRef = useRef<HTMLDivElement | null>(null);
+  // Collapsed = only the title bar shows; it can wrap to two rows with very large text.
+  const barHeight = () => Math.ceil(barRef.current?.getBoundingClientRect().height ?? 44);
 
   useEffect(() => { void getApi().then(setApi); }, []);
   useEffect(() => {
@@ -54,7 +57,7 @@ export default function StickyApp({ id }: { id: string }) {
     if (api.isDesktop && "collapsed" in patch) {
       const { getCurrentWindow } = await import("@tauri-apps/api/window");
       const { LogicalSize } = await import("@tauri-apps/api/dpi");
-      await getCurrentWindow().setSize(new LogicalSize(next.width, next.collapsed ? 44 : next.height));
+      await getCurrentWindow().setSize(new LogicalSize(next.width, next.collapsed ? barHeight() : next.height));
     }
   };
 
@@ -91,7 +94,7 @@ export default function StickyApp({ id }: { id: string }) {
   const dark = color === "charcoal";
   const body = (
     <div className={"sticky" + (dark ? " dark" : "") + (win.collapsed ? " collapsed" : "")} style={{ background: STICKY_HEX[color] }}>
-      <div className="sticky-bar" data-tauri-drag-region>
+      <div className="sticky-bar" data-tauri-drag-region ref={barRef}>
         <button className="s-btn" title="Colour" aria-label="Colour" onClick={() => setPalette((p) => !p)}><span className="s-dot" style={{ background: STICKY_HEX[color] }} /></button>
         <span className="s-title" data-tauri-drag-region>{page.title}</span>
         <button className={"s-btn" + (win.onTop ? " on" : "")} title={win.onTop ? "Unpin (stop staying on top)" : "Pin on top"} aria-label="Pin on top" onClick={() => void updateWin({ onTop: !win.onTop })}><Icon name="pin" /></button>
@@ -127,7 +130,7 @@ export default function StickyApp({ id }: { id: string }) {
   // Browser demo: show the sticky as it floats over the desktop.
   return (
     <div className="sticky-demo">
-      <div className="sticky-demo-frame" style={{ width: win.width, height: win.collapsed ? 44 : win.height }}>{body}</div>
+      <div className="sticky-demo-frame" style={{ width: win.width, height: win.collapsed ? barHeight() : win.height }}>{body}</div>
     </div>
   );
 }

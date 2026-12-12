@@ -161,6 +161,22 @@ const VaultImage = Image.extend({
       },
     ];
   },
+  addStorage() {
+    return {
+      markdown: {
+        // Block image: write it, then close the block so the next node starts on its own line.
+        // (The stock serializer writes it inline, which glued a following code fence onto it in Chrome.)
+        serialize(state: any, node: any) {
+          const alt = state.esc(node.attrs.alt || "");
+          const src = String(node.attrs.src || "").replace(/[()]/g, "\\$&");
+          const title = node.attrs.title ? ' "' + String(node.attrs.title).replace(/"/g, '\\"') + '"' : "";
+          state.write("![" + alt + "](" + src + title + ")");
+          state.closeBlock(node);
+        },
+        parse: {},
+      },
+    };
+  },
   renderHTML({ HTMLAttributes }) {
     const src = String(HTMLAttributes.src ?? "");
     return ["img", mergeAttributes(this.options.HTMLAttributes, HTMLAttributes, { src: assetResolver(src), "data-md-src": src })];

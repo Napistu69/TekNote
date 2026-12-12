@@ -161,7 +161,7 @@ select option { background: var(--bg2); color: var(--text); }
 .tb-grow { flex: 1; }
 .ed-body { flex: 1; min-height: 0; overflow: auto; }
 .ed-content { min-height: 100%; }
-.prose { outline: none; padding: 1rem 1.3rem 4rem; max-width: 52rem; overflow-wrap: anywhere; line-height: 1.6; }
+.prose { outline: none; padding: 1rem 1.3rem 4rem; max-width: 52rem; overflow-wrap: break-word; line-height: 1.6; }
 .prose h1, .prose h2, .prose h3 { line-height: 1.25; margin: 1.1em 0 0.45em; }
 .prose h1 { font-size: 1.7rem; color: var(--accent); } .prose h2 { font-size: 1.32rem; } .prose h3 { font-size: 1.12rem; }
 .prose a { color: var(--accent); }
@@ -171,8 +171,9 @@ select option { background: var(--bg2); color: var(--text); }
 .prose blockquote { margin: 0.8rem 0; padding: 0.2rem 0.9rem; border-inline-start: 3px solid var(--accent2); color: var(--muted); }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 1.2rem 0; }
 .prose img { max-width: 100%; border-radius: 0.6rem; border: 1px solid var(--border); }
-.prose table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; table-layout: fixed; }
-.prose th, .prose td { border: 1px solid var(--border); padding: 0.35rem 0.55rem; vertical-align: top; overflow-wrap: anywhere; }
+.prose .tableWrapper { overflow-x: auto; margin: 0.8rem 0; }
+.prose table { border-collapse: collapse; width: 100%; margin: 0; }
+.prose th, .prose td { border: 1px solid var(--border); padding: 0.35rem 0.55rem; vertical-align: top; overflow-wrap: break-word; min-width: 4em; }
 .prose th { background: var(--panel-strong); text-align: start; }
 .prose th p, .prose td p { margin: 0; }
 .prose ul[data-type="taskList"] { list-style: none; padding-inline-start: 0.2rem; }
@@ -227,22 +228,24 @@ input[type="color"] { width: 2.2rem; height: 1.8rem; border: 1px solid var(--bor
 .welcome-card { width: min(36rem, 100%); padding: 1.6rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
 .welcome-card .pick { width: 100%; }
 
-/* Quick sticky */
+/* Quick sticky. The bar keeps a capped size so it fits a small note window even at very large text;
+   the note text itself (.s-text) follows the full text-size setting. */
+.sticky-bar, .s-palette, .s-file { font-size: min(1rem, 16px); }
 .sticky { height: 100vh; display: flex; flex-direction: column; color: #2a1d10; overflow: hidden; }
 .sticky.dark { color: #f3ece4; }
-.sticky-bar { display: flex; align-items: center; gap: 0.1rem; height: 2.75rem; padding: 0 0.3rem; background: rgba(0, 0, 0, 0.08); flex: none; user-select: none; }
-.s-title { flex: 1; min-width: 0; font-weight: 700; font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 0.3rem; }
-.s-btn { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; flex: none; border: 0; border-radius: 0.4rem; background: transparent; color: inherit; padding: 0; opacity: 0.72; }
+.sticky-bar { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0.1em; min-height: 2.75em; padding: 0.15em 0.3em; background: rgba(0, 0, 0, 0.08); flex: none; user-select: none; }
+.s-title { flex: 1 1 4em; min-width: 0; font-weight: 700; font-size: 0.88em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 0.3em; }
+.s-btn { display: inline-grid; place-items: center; width: 1.75em; height: 1.75em; flex: none; border: 0; border-radius: 0.4em; background: transparent; color: inherit; padding: 0; opacity: 0.72; }
 .s-btn:hover, .s-btn.on { opacity: 1; background: rgba(0, 0, 0, 0.1); }
 .s-btn.on { color: #a63a1f; } .sticky.dark .s-btn.on { color: #ffb38a; }
-.s-dot { width: 0.95rem; height: 0.95rem; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35); }
-.s-palette { display: flex; gap: 0.3rem; flex-wrap: wrap; padding: 0.4rem 0.5rem; background: rgba(0, 0, 0, 0.06); }
-.s-file { display: flex; gap: 0.3rem; flex-wrap: wrap; padding: 0.4rem 0.5rem; background: rgba(0, 0, 0, 0.06); }
-.s-file input { flex: 1 1 6rem; min-width: 0; background: rgba(255, 255, 255, 0.5); color: #2a1d10; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 0.35rem; padding: 0.2rem 0.4rem; }
-.s-file button { border: 0; border-radius: 0.35rem; background: #2a1d10; color: #fff; padding: 0.2rem 0.6rem; }
+.s-dot { width: 0.95em; height: 0.95em; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35); }
+.s-palette { display: flex; gap: 0.3em; flex-wrap: wrap; padding: 0.4em 0.5em; background: rgba(0, 0, 0, 0.06); }
+.s-file { display: flex; gap: 0.3em; flex-wrap: wrap; padding: 0.4em 0.5em; background: rgba(0, 0, 0, 0.06); }
+.s-file input { flex: 1 1 6em; min-width: 0; background: rgba(255, 255, 255, 0.5); color: #2a1d10; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 0.35em; padding: 0.2em 0.4em; }
+.s-file button { border: 0; border-radius: 0.35em; background: #2a1d10; color: #fff; padding: 0.2em 0.6em; }
 .s-text { flex: 1; min-height: 0; resize: none; border: 0; background: transparent; padding: 0.6rem 0.75rem; font-size: 1rem; line-height: 1.5; outline: none; color: inherit; }
 .s-text::placeholder { color: currentColor; opacity: 0.5; }
-.s-status { font-size: 0.75rem; padding: 0.2rem 0.6rem 0.4rem; opacity: 0.8; }
+.s-status { font-size: min(0.75rem, 13px); padding: 0.2rem 0.6rem 0.4rem; opacity: 0.8; }
 .sticky-demo { height: 100%; display: grid; place-items: center; }
 .sticky-demo-frame { border-radius: 0.6rem; overflow: hidden; box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.55); }
 .sticky-demo-frame .sticky { height: 100%; }

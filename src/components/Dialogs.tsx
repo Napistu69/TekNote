@@ -1,11 +1,19 @@
 import { useEffect, useState } from "react";
 import type { Api } from "../lib/api";
-import { DEFAULT_SETTINGS, FONT_FAMILIES, formatHotkey, MAX_FONT, MIN_FONT, normalizeSettings, THEMES } from "../lib/theme";
+import { DEFAULT_SETTINGS, FONT_FAMILIES, formatHotkey, MAX_FONT, MIN_FONT, normalizeSettings, resolveTheme, THEMES } from "../lib/theme";
 import type { AppInfo, ImportReport, MdImportOptions, Settings } from "../lib/types";
 import { Brand, Icon, Modal } from "./common";
 
 export const GITHUB_URL = "https://github.com/Napistu69/TekNote";
 export const SITE_URL = "https://overseer.ae";
+
+
+/** The colour the picker should start on: the custom one, else what the theme is showing now. */
+function currentColour(s: Settings, k: keyof Settings["custom"]): string {
+  const v = resolveTheme(s);
+  const c = { text: v.text, accent: v.accent, background: v.bg2, button: v.button }[k];
+  return /^#[0-9a-f]{6}$/i.test(c) ? c : "#d9a441";
+}
 
 export function SettingsDialog({ api, info, settings, onChange, onClose, onSwitchVault }: {
   api: Api; info: AppInfo | null; settings: Settings; onChange: (s: Settings) => void; onClose: () => void; onSwitchVault: () => void;
@@ -24,7 +32,7 @@ export function SettingsDialog({ api, info, settings, onChange, onClose, onSwitc
     <div className="colour-field">
       <label>
         <span>{label}</span>
-        <input type="color" value={settings.custom[k] ?? "#d9a441"} onChange={(e) => void set({ custom: { ...settings.custom, [k]: e.target.value } })} aria-label={label + " colour"} />
+        <input type="color" value={settings.custom[k] ?? currentColour(settings, k)} onChange={(e) => void set({ custom: { ...settings.custom, [k]: e.target.value } })} aria-label={label + " colour"} />
       </label>
       {settings.custom[k] && <button className="btn ghost small" onClick={() => void set({ custom: { ...settings.custom, [k]: null } })}>Reset</button>}
     </div>
