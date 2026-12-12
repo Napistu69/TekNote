@@ -3,7 +3,7 @@
 All notable changes to TekNote are listed here.
 Version numbers follow [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-11
 
 First version.
 
@@ -19,5 +19,6 @@ First version.
 - **Settings:** four themes (TekTribe Ember, Obsidian, Forest, Dawn), your own text/accent/background/button colours, font, text size up to 200%, hotkey.
 - **About** screen with GitHub and overseer.ae links.
 - **Self-check:** `TekNote.exe --diagnose` tests the vault, search, importers and stickies in a temp folder and proves no network code is built in.
+- **Ember glass title bar** with minimize, maximize/restore and close (close keeps TekNote in the tray). It replaces the Windows title bar, which took the system accent colour.
 - Sharp on 4K and high-DPI screens; layout adapts to narrow windows and large text.
 - No account, no cloud of ours, no telemetry. The only network call is the optional update check, off by default.

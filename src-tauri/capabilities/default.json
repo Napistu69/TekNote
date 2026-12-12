@@ -16,6 +16,10 @@
     "core:window:allow-show",
     "core:window:allow-close",
     "core:window:allow-set-title",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-is-maximized",
+    "core:window:allow-internal-toggle-maximize",
     "dialog:allow-open",
     {
       "identifier": "opener:allow-open-url",
