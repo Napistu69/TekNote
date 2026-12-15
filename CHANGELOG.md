@@ -5,6 +5,7 @@ Version numbers follow [Semantic Versioning](https://semver.org/).
 
 ## Unreleased (proposed 0.1.1)
 - No MPL-2.0 code ships: option-ext is replaced by an MIT version in patches/option-ext (as in TekWave 0.2); scripts/test_no_mpl_shipped.py checks it.
+- Jungle theme accent changed to #55FF00 (was #005500); other Jungle colours unchanged.
 
 ## [0.1.0] - 2026-12-11
 

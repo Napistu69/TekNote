@@ -64,12 +64,12 @@ describe("Ember and Jungle presets", () => {
     const v = THEMES.jungle.vars;
     expect(THEMES.jungle.label).toBe("Jungle");
     expect(v.text).toBe("#ffffff");
-    expect(v.accent).toBe("#005500");
+    expect(v.accent).toBe("#55ff00");
     expect(v.bg3).toBe("#00aa00");
     expect(v.button).toBe("#00ff7f");
     expect(contrastRatio(v.buttonText, v.button)).toBeGreaterThanOrEqual(7);
   });
-  it("accent text is readable in every preset, even Jungle's dark #005500 accent", () => {
+  it("accent text is readable in every preset, even Jungle's bright #55FF00 accent", () => {
     for (const [name, t] of Object.entries(THEMES)) {
       const v = resolveTheme(normalizeSettings({ theme: name }));
       expect(v.accent, name).toBe(t.vars.accent);
