@@ -3975,7 +3975,7 @@ dependencies = [
 
 [[package]]
 name = "teknote"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "serde",
@@ -3992,7 +3992,7 @@ dependencies = [
 
 [[package]]
 name = "teknote-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blake3",
  "chrono",

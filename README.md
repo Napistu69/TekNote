@@ -18,7 +18,7 @@ Every note is saved as a normal Markdown text file in a folder you pick. No acco
 ## Install (Windows)
 
 1. Go to the [Releases page](https://github.com/Napistu69/TekNote/releases).
-2. Download **TekNote_0.1.0_x64-setup.exe** (installer) or **TekNote-0.1.0-windows-portable.zip** (no install, unzip and run).
+2. Download **TekNote_0.1.1_x64-setup.exe** (installer) or **TekNote-0.1.1-windows-portable.zip** (no install, unzip and run).
 3. Windows may show "Windows protected your PC" because the app isn't signed with a paid certificate. Click **More info → Run anyway**.
 
 TekNote needs Microsoft Edge WebView2, which is already part of Windows 10 and 11.
