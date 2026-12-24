@@ -117,7 +117,7 @@ export function AboutDialog({ api, info, onClose }: { api: Api; info: AppInfo | 
       <div className="about">
         <img src="/icon.png" alt="" className="about-icon" />
         <Brand size="lg" />
-        <p className="version">Version {info?.version ?? "0.1.1"}</p>
+        <p className="version">Version {info?.version ?? "0.1.2"}</p>
         <p>Offline sticky notes and notebooks in plain Markdown files. No account, no cloud of ours, no telemetry. Your notes stay yours.</p>
         <p className="muted small">Open source under the MIT License. © 2026 Napištu / TekTribe.</p>
         <div className="row-btns center">

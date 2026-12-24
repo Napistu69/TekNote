@@ -3,6 +3,10 @@
 All notable changes to TekNote are listed here.
 Version numbers follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-24
+- Settings → Look: picking a built-in theme preset now clears saved custom colour overrides so the chosen theme takes effect immediately.
+- CI: dropped the cancelled macOS job and upgraded GitHub Actions workflow steps off deprecated Node.js 20 majors.
+
 ## [0.1.1] - 2026-12-15
 - No MPL-2.0 code ships: option-ext is replaced by an MIT version in patches/option-ext (as in TekWave 0.2); scripts/test_no_mpl_shipped.py checks it.
 - Jungle theme accent changed to #55FF00 (was #005500); other Jungle colours unchanged.

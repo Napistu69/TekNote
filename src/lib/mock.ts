@@ -82,7 +82,7 @@ export function createMockApi(): Api {
 
   const api: Api = {
     isDesktop: false,
-    appInfo: () => delay({ version: "0.1.1", platform: "browser-demo", vaultPath: settings.vaultPath, vaultName: "TekNote Vault", defaultVaultPath: "C:\\Users\\Weaver\\Documents\\TekNote Vault", hotkeyError: null }),
+    appInfo: () => delay({ version: "0.1.2", platform: "browser-demo", vaultPath: settings.vaultPath, vaultName: "TekNote Vault", defaultVaultPath: "C:\\Users\\Weaver\\Documents\\TekNote Vault", hotkeyError: null }),
     getSettings: () => delay(settings),
     setSettings: async (s) => {
       settings = normalizeSettings(s);
