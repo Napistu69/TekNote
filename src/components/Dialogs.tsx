@@ -65,7 +65,7 @@ export function SettingsDialog({ api, info, settings, onChange, onClose, onSwitc
         <section>
           <h3>Look</h3>
           <label className="field"><span>Theme</span>
-            <select value={settings.theme} onChange={(e) => void set({ theme: e.target.value })}>
+            <select value={settings.theme} onChange={(e) => void set({ theme: e.target.value, custom: DEFAULT_SETTINGS.custom })}>
               {Object.entries(THEMES).map(([k, t]) => <option key={k} value={k}>{t.label}</option>)}
             </select>
           </label>

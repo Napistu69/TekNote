@@ -69,6 +69,15 @@ describe("Ember and Jungle presets", () => {
     expect(v.button).toBe("#00ff7f");
     expect(contrastRatio(v.buttonText, v.button)).toBeGreaterThanOrEqual(7);
   });
+
+  it("switching to a preset with DEFAULT_SETTINGS.custom clears stale custom overrides", () => {
+    const withCustom = normalizeSettings({ theme: "jungle", custom: { text: "#ffffff", accent: "#005500", background: "#00aa00", button: "#00ff7f" } });
+    const switched = normalizeSettings({ ...withCustom, theme: "ember", custom: DEFAULT_SETTINGS.custom });
+    expect(switched.theme).toBe("ember");
+    expect(switched.custom).toEqual({ text: null, accent: null, background: null, button: null });
+    expect(resolveTheme(switched).bg2).toBe(THEMES.ember.vars.bg2);
+  });
+
   it("accent text is readable in every preset, even Jungle's bright #55FF00 accent", () => {
     for (const [name, t] of Object.entries(THEMES)) {
       const v = resolveTheme(normalizeSettings({ theme: name }));
